@@ -13,10 +13,39 @@
       #welcome-screen { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; background: #080b11; }
       #welcome-screen[hidden], #loading[hidden] { display: none !important; }
     </style>
-    <script type="module" crossorigin src="./assets/index-DvoRkOYo.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-B9VTsYWW.js">
-    <link rel="modulepreload" crossorigin href="./assets/spark-DywxCPhy.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-0Gh1x7ux.css">
+    <script>
+      // 老内核兜底：补齐少量新 API，并在脚本没跑起来时给出明确提示
+      (function () {
+        if (!Array.prototype.at) Object.defineProperty(Array.prototype, 'at', { value: function (n) { n = Math.trunc(n) || 0; if (n < 0) n += this.length; return n < 0 || n >= this.length ? undefined : this[n]; }, writable: true, configurable: true });
+        if (!String.prototype.at) Object.defineProperty(String.prototype, 'at', { value: function (n) { var s = String(this); n = Math.trunc(n) || 0; if (n < 0) n += s.length; return n < 0 || n >= s.length ? undefined : s.charAt(n); }, writable: true, configurable: true });
+        if (!Object.hasOwn) Object.hasOwn = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+        [typeof Int8Array !== 'undefined' ? Int8Array : null, typeof Uint8Array !== 'undefined' ? Uint8Array : null,
+         typeof Uint16Array !== 'undefined' ? Uint16Array : null, typeof Int16Array !== 'undefined' ? Int16Array : null,
+         typeof Uint32Array !== 'undefined' ? Uint32Array : null, typeof Int32Array !== 'undefined' ? Int32Array : null,
+         typeof Float32Array !== 'undefined' ? Float32Array : null, typeof Float64Array !== 'undefined' ? Float64Array : null,
+         typeof Uint8ClampedArray !== 'undefined' ? Uint8ClampedArray : null
+        ].forEach(function (C) {
+          if (C && !C.prototype.at) Object.defineProperty(C.prototype, 'at', { value: Array.prototype.at, writable: true, configurable: true });
+        });
+        window.addEventListener('error', function (e) {
+          window.__bootError = (e && e.message) || 'unknown';
+        }, true);
+        window.setTimeout(function () {
+          var btn = document.getElementById('enter-ship');
+          var root = document.getElementById('experience');
+          if (!btn || btn.disabled === false) return;
+          if (root && root.dataset.ready) return;
+          var foot = document.getElementById('welcome-footnote');
+          var msg = '当前浏览器内核较旧，3D 场景可能无法启动。请用 Chrome / Safari / Edge 打开本页。';
+          if (window.__bootError) msg += '（错误：' + window.__bootError + '）';
+          if (foot) foot.textContent = msg;
+        }, 9000);
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-wgxFxHYD.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-CYvvWKPH.js">
+    <link rel="modulepreload" crossorigin href="./assets/spark-Cg7KEmzr.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-ChzJePvv.css">
   </head>
   <body>
     <main id="experience" data-entered="false" aria-label="幽安迷圣诞深空号">
